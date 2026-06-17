@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@keyframes heroSlideFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroHeadlineEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-headline-enter {
+  animation: heroHeadlineEnter 0.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+  animation-delay: 0.35s;
+}
+
+.hero-detail-enter {
+  animation: heroSlideFromBottom 0.8s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+
+.hero-detail-enter-1 {
+  animation-delay: 0.55s;
+}
+
+.hero-detail-enter-2 {
+  animation-delay: 0.65s;
+}
+
+.hero-detail-enter-3 {
+  animation-delay: 0.75s;
+}
+
+.hero-detail-enter-4 {
+  animation-delay: 0.85s;
+}
+
+/* Services section — full-bleed background crossfade */
+.service-bg-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+  z-index: 1;
+}
+
+.service-bg-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Services section — left text panel crossfade */
+.service-text-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+  z-index: 1;
+}
+
+.service-text-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.service-text-content {
+  transform: translateY(30px);
+  opacity: 0;
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease;
+}
+
+.service-text-panel.is-active .service-text-content {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+
+/* Services section — tab sliding white block (lsce.com pattern) */
+.service-tab {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  isolation: isolate;
+}
+
+.service-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-tab.is-active::after {
+  transform: translateX(100%);
+}
+
+.service-tab-number::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-top: 6px;
+  opacity: 0.5;
+  background: #232b37;
+  transition: background-color 0.6s ease;
+}
+
+.service-tab.is-active .service-tab-number::after {
+  background: #ffffff;
+}
+
+.service-tab-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Statistics section — wave splash only */
+.statistics-waves {
+  line-height: 0;
+  width: 100%;
+  height: clamp(64px, 9vw, 96px);
+  background: transparent;
+}
+
+.statistics-waves-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  background: transparent;
+}
+
+/* Footer — wave splash (same transparent overlay pattern as statistics-waves) */
+.footer-waves {
+  line-height: 0;
+  width: 100%;
+  height: clamp(64px, 9vw, 96px);
+  background: transparent;
+}
+
+.footer-waves-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  background: transparent;
+}
