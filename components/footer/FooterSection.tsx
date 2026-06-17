@@ -29,29 +29,6 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LsceLogo() {
-  return (
-    <svg
-      width="72"
-      height="56"
-      viewBox="0 0 72 56"
-      fill="none"
-      aria-hidden
-      className="shrink-0"
-    >
-      <path d="M8 44 L22 8 L36 44 Z" stroke="white" strokeWidth="1.5" fill="none" />
-      <path d="M36 44 L50 8 L64 44 Z" stroke="white" strokeWidth="1.5" fill="none" />
-      <path
-        d="M34 44 C34 40 36 36 40 34 C44 36 46 40 46 44"
-        stroke="white"
-        strokeWidth="1.5"
-        fill="none"
-      />
-      <ellipse cx="40" cy="46" rx="3.5" ry="5" fill="white" />
-    </svg>
-  );
-}
-
 function LinkedInIcon() {
   return (
     <svg
@@ -131,7 +108,14 @@ export default function FooterSection() {
             </div>
 
             <div className="flex items-center justify-center gap-5 lg:px-8">
-              <LsceLogo />
+              <img
+                src="/logo.png"
+                alt=""
+                width={72}
+                height={56}
+                className="h-14 w-auto shrink-0"
+                aria-hidden
+              />
               <div>
                 <p className="font-serif text-[clamp(1.1rem,2vw,1.35rem)] font-bold leading-tight text-white">
                   Luhdorff &amp; Scalmanini

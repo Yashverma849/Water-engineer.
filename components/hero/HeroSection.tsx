@@ -82,25 +82,6 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-function LogoMark() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
-      <path
-        d="M14 2L24 8V20L14 26L4 20V8L14 2Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14 8V20M10 12H18"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export default function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [targetIndex, setTargetIndex] = useState<number | null>(null);
@@ -195,7 +176,13 @@ export default function HeroSection() {
       {/* Navbar */}
       <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-10 lg:px-14">
         <a href="#" className="flex items-center gap-3">
-          <LogoMark />
+          <img
+            src="/logo.png"
+            alt="Luhdorff & Scalmanini Consulting Engineers"
+            width={32}
+            height={28}
+            className="h-7 w-auto"
+          />
           <span className="hidden max-w-[200px] text-[11px] font-medium leading-tight tracking-wide sm:block lg:max-w-none lg:text-xs">
             Luhdorff &amp; Scalmanini
             <br />
